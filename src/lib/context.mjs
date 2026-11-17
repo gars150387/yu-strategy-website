@@ -6,6 +6,7 @@ import { BillingService } from '../modules/billing/service.mjs';
 import { ZoomClient } from '../modules/zoom/client.mjs';
 import { MeetingService } from '../modules/meetings/service.mjs';
 import { ResourceService } from '../modules/resources/service.mjs';
+import { AdminService } from '../modules/admin/service.mjs';
 import Stripe from 'stripe';
 import { requiredEnv } from './env.mjs';
 
@@ -20,7 +21,8 @@ export function getAppContext() {
     const zoom = new ZoomClient({ accountId: requiredEnv('ZOOM_ACCOUNT_ID'), clientId: requiredEnv('ZOOM_CLIENT_ID'), clientSecret: requiredEnv('ZOOM_CLIENT_SECRET'), hostEmail: process.env.ZOOM_HOST_EMAIL ?? '' });
     const meetings = new MeetingService({ db, zoom });
     const resources = new ResourceService({ db });
-    context = { db, stripe, sessions, auth: new AuthService({ db, sessions }), billing, zoom, meetings, resources, limiter: new RateLimiter(), requiredEnv };
+    const admin = new AdminService({ db, meetings, billing });
+    context = { db, stripe, sessions, auth: new AuthService({ db, sessions }), billing, zoom, meetings, resources, admin, limiter: new RateLimiter(), requiredEnv };
   }
   return context;
 }
