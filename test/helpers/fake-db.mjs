@@ -44,7 +44,7 @@ export class FakeDb {
     throw new Error(`Unsupported SQL in test: ${sql}`);
   }
 
-  async transaction(callback) {
+  async transaction(_mode, callback) {
     return callback((operation) => this.execute(operation));
   }
 }

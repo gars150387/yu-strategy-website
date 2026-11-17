@@ -17,14 +17,23 @@ export class SessionStore {
   async start(userId, metadata = {}) {
     const { token, tokenHash } = createSessionToken(this.secret);
     const timestamp = this.now().toISOString();
-    await this.db.transaction(async (execute) => {
-      await execute({ sql: 'UPDATE auth_sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL', args: [timestamp, userId] });
-      await execute({
+    await this.db.execute({ sql: 'UPDATE auth_sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL', args: [timestamp, userId] });
+    try {
+      await this.db.execute({
         sql: `INSERT INTO auth_sessions (id,user_id,token_hash,created_at,last_activity_at,expires_at,revoked_at,ip_address,user_agent)
               VALUES (?,?,?,?,?,?,?,?,?)`,
         args: [newId(), userId, tokenHash, timestamp, timestamp, new Date(this.now().getTime() + ABSOLUTE_TTL_MS).toISOString(), null, metadata.ipAddress ?? null, metadata.userAgent ?? null]
       });
-    });
+    } catch (error) {
+      if (String(error?.code ?? error?.message).includes('UNIQUE')) {
+        await this.db.execute({ sql: 'UPDATE auth_sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL', args: [timestamp, userId] });
+        await this.db.execute({
+          sql: `INSERT INTO auth_sessions (id,user_id,token_hash,created_at,last_activity_at,expires_at,revoked_at,ip_address,user_agent)
+                VALUES (?,?,?,?,?,?,?,?,?)`,
+          args: [newId(), userId, tokenHash, timestamp, timestamp, new Date(this.now().getTime() + ABSOLUTE_TTL_MS).toISOString(), null, metadata.ipAddress ?? null, metadata.userAgent ?? null]
+        });
+      } else throw error;
+    }
     return { token, expiresAt: this.now().toISOString() };
   }
 
