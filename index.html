@@ -1222,51 +1222,46 @@
         margin: 0
       }
 
-      .episode-list {
-        display: grid;
-        gap: 10px;
-        margin-top: auto
-      }
-
-      .episode-link {
-        display: grid;
-        grid-template-columns: 42px 1fr auto;
-        gap: 12px;
-        align-items: center;
+      .playlist-card {
+        display: flex;
+        min-height: 210px;
+        padding: 26px;
+        flex-direction: column;
+        justify-content: space-between;
         border: 1px solid var(--line);
-        border-radius: 15px;
-        padding: 12px;
-        background: rgba(255, 255, 255, .03);
-        color: var(--text);
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(255, 0, 0, .15), rgba(255, 255, 255, .025));
+        margin-top: auto;
         transition: .2s ease
       }
 
-      .episode-link:hover {
-        border-color: rgba(185, 242, 74, .35);
-        background: rgba(255, 255, 255, .055);
-        transform: translateY(-1px)
+      .playlist-card:hover {
+        border-color: rgba(185, 242, 74, .42);
+        transform: translateY(-2px)
       }
 
-      .episode-index {
-        width: 42px;
-        height: 42px;
-        border-radius: 13px;
+      .playlist-icon {
+        width: 52px;
+        height: 38px;
         display: grid;
         place-items: center;
-        background: rgba(255, 0, 0, .13);
-        color: #ff6b6b;
-        font-weight: 900
+        border-radius: 12px;
+        background: #ff0000;
+        color: white
       }
 
-      .episode-link b {
-        display: block;
-        line-height: 1.2
+      .playlist-card span:last-child {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--accent);
+        font-weight: 800
       }
 
-      .episode-link small {
+      .playlist-card strong {
         display: block;
-        color: var(--muted);
-        margin-top: 3px
+        margin-bottom: 4px;
+        font-size: 1.15rem
       }
 
       .client-work {
@@ -1305,12 +1300,8 @@
           grid-template-columns: 1fr
         }
 
-        .episode-link {
-          grid-template-columns: 38px 1fr;
-        }
-
-        .episode-link span:last-child {
-          display: none
+        .playlist-card {
+          min-height: 185px
         }
       }
 
@@ -1632,7 +1623,7 @@
             <div class="eyebrow">Canales en acción</div>
             <h2>El criterio se demuestra publicando, no solo hablando de estrategia.</h2>
           </div>
-          <p>Estos episodios muestran dos frentes complementarios: el canal propio, donde explicamos YouTube como herramienta de negocio, y un canal de cliente donde participamos en la planificación, estructura editorial y optimización de cada lanzamiento.</p>
+          <p>Explora una selección curada de contenido del canal propio y del canal de cliente, organizada en listas de reproducción.</p>
         </div>
         <div class="channel-showcase">
           <article class="channel-card featured reveal">
@@ -1641,23 +1632,10 @@
               <h3>Estrategia de negocio con YouTube como herramienta</h3>
               <p>Contenido propio para explicar cómo pensar YouTube desde posicionamiento, autoridad, demanda y monetización.</p>
             </div>
-            <div class="episode-list" aria-label="Episodios del canal propio">
-              <a class="episode-link" href="https://www.youtube.com/watch?v=jyLfAlxbHps&amp;t=996s" target="_blank" rel="noopener noreferrer">
-                <span class="episode-index">01</span>
-                <span><b>Episodio estratégico</b><small>YouTube como herramienta de negocio</small></span>
-                <span>Ver →</span>
-              </a>
-              <a class="episode-link" href="https://www.youtube.com/watch?v=_y3CGtIc5Xo&amp;t=388s" target="_blank" rel="noopener noreferrer">
-                <span class="episode-index">02</span>
-                <span><b>Episodio estratégico</b><small>Contenido, autoridad y decisiones comerciales</small></span>
-                <span>Ver →</span>
-              </a>
-              <a class="episode-link" href="https://www.youtube.com/watch?v=OO6ElzRojUU&amp;t=211s" target="_blank" rel="noopener noreferrer">
-                <span class="episode-index">03</span>
-                <span><b>Episodio estratégico</b><small>Canal, negocio y sistema editorial</small></span>
-                <span>Ver →</span>
-              </a>
-            </div>
+            <a class="playlist-card" href="https://youtube.com/playlist?list=PLYBZYy5STQJo&amp;si=rX6hzzvkYzwA-0A1" target="_blank" rel="noopener noreferrer" aria-label="Abrir lista de reproducción del canal propio en YouTube">
+              <span class="playlist-icon" aria-hidden="true">▶</span>
+              <span><strong>Lista de reproducción</strong>Abrir en YouTube <b aria-hidden="true">↗</b></span>
+            </a>
           </article>
           <article class="channel-card reveal">
             <span class="channel-label">Canal de cliente</span>
@@ -1674,33 +1652,10 @@
               <li>Miniaturas con A/B testing</li>
               <li>Títulos con A/B testing</li>
             </ul>
-            <div class="episode-list" aria-label="Episodios del canal de cliente">
-              <a class="episode-link" href="https://www.youtube.com/watch?v=7rkEUNr3eVQ" target="_blank" rel="noopener noreferrer">
-                <span class="episode-index">01</span>
-                <span><b>Episodio del cliente</b><small>Caminando con Gustavo Podcast</small></span>
-                <span>Ver →</span>
-              </a>
-              <a class="episode-link" href="https://www.youtube.com/watch?v=gCYAmh4Q5W8&amp;t=393s" target="_blank" rel="noopener noreferrer">
-                <span class="episode-index">02</span>
-                <span><b>Episodio del cliente</b><small>Caminando con Gustavo Podcast</small></span>
-                <span>Ver →</span>
-              </a>
-              <a class="episode-link" href="https://www.youtube.com/watch?v=MwyRhvYoEQM&amp;t=781s" target="_blank" rel="noopener noreferrer">
-                <span class="episode-index">03</span>
-                <span><b>Episodio del cliente</b><small>Caminando con Gustavo Podcast</small></span>
-                <span>Ver →</span>
-              </a>
-              <a class="episode-link" href="https://www.youtube.com/watch?v=Fdca353Xcq8&amp;t=731s" target="_blank" rel="noopener noreferrer">
-                <span class="episode-index">04</span>
-                <span><b>Episodio del cliente</b><small>Caminando con Gustavo Podcast</small></span>
-                <span>Ver →</span>
-              </a>
-              <a class="episode-link" href="https://www.youtube.com/watch?v=qfo2QqX4wac" target="_blank" rel="noopener noreferrer">
-                <span class="episode-index">05</span>
-                <span><b>Episodio del cliente</b><small>Caminando con Gustavo Podcast</small></span>
-                <span>Ver →</span>
-              </a>
-            </div>
+            <a class="playlist-card" href="https://youtube.com/playlist?list=PLEBcBMIOAPJg&amp;si=woXsEKnNz1sdqnG-" target="_blank" rel="noopener noreferrer" aria-label="Abrir lista de reproducción del canal de cliente en YouTube">
+              <span class="playlist-icon" aria-hidden="true">▶</span>
+              <span><strong>Lista de reproducción</strong>Abrir en YouTube <b aria-hidden="true">↗</b></span>
+            </a>
           </article>
         </div>
       </div>

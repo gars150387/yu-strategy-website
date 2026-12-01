@@ -21,6 +21,6 @@ export async function createBillingRouteContext() {
   const auth = new AuthService({ db, sessions });
   const billing = new BillingService({ db, stripe, appUrl: 'https://example.test' });
   const { token } = await sessions.start(userId, {});
-  const context = { db, sessions, auth, billing, stripe, requiredEnv: (name) => name };
+  const context = { db, sessions, auth, billing, stripe, appUrl: 'https://example.test', requiredEnv: (name) => name };
   return { context, token, userId };
 }

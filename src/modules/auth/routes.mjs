@@ -1,9 +1,11 @@
 import { validateRegistration } from '../../lib/validation.mjs';
 import { errorResponse, jsonResponse } from '../../lib/http.mjs';
+import { requireSameOrigin } from '../../lib/env.mjs';
 
-export async function registerRoute({ request, auth, limiter = null }) {
+export async function registerRoute({ request, auth, limiter = null, appUrl }) {
   if (request.method !== 'POST') return errorResponse('Method not allowed', 405);
   try {
+    requireSameOrigin(request, appUrl);
     limiter?.check(request.headers.get('x-forwarded-for') ?? 'unknown');
     const input = validateRegistration(await request.json());
     const user = await auth.register(input);
@@ -13,9 +15,10 @@ export async function registerRoute({ request, auth, limiter = null }) {
   }
 }
 
-export async function loginRoute({ request, auth, sessions, limiter = null }) {
+export async function loginRoute({ request, auth, sessions, limiter = null, appUrl }) {
   if (request.method !== 'POST') return errorResponse('Method not allowed', 405);
   try {
+    requireSameOrigin(request, appUrl);
     limiter?.check(request.headers.get('x-forwarded-for') ?? 'unknown');
     const { user, session } = await auth.login(await request.json(), {
       ipAddress: request.headers.get('x-forwarded-for')?.split(',')[0] ?? null,
@@ -28,10 +31,15 @@ export async function loginRoute({ request, auth, sessions, limiter = null }) {
   }
 }
 
-export async function logoutRoute({ request, auth, sessions }) {
+export async function logoutRoute({ request, auth, sessions, appUrl }) {
   if (request.method !== 'POST') return errorResponse('Method not allowed', 405);
-  await auth.logout(sessions.readCookie(request.headers.get('cookie')));
-  return jsonResponse({ ok: true }, { headers: { 'set-cookie': sessions.clearCookie() } });
+  try {
+    requireSameOrigin(request, appUrl);
+    await auth.logout(sessions.readCookie(request.headers.get('cookie')));
+    return jsonResponse({ ok: true }, { headers: { 'set-cookie': sessions.clearCookie() } });
+  } catch (error) {
+    return errorResponse(error.message, 400);
+  }
 }
 
 export async function sessionRoute({ request, auth, sessions }) {

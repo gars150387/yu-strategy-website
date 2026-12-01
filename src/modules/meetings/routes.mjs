@@ -1,5 +1,6 @@
 import { errorResponse, jsonResponse } from '../../lib/http.mjs';
 import { requireAdminRoute, requireUserRoute } from '../../lib/authorize.mjs';
+import { requireSameOrigin } from '../../lib/env.mjs';
 
 export async function createMeetingRoute(context, request) {
   const admin = await requireAdminRoute(context, request);
@@ -15,6 +16,7 @@ export async function joinMeetingRoute(context, request) {
   const auth = await requireUserRoute(context, request);
   if (auth.error) return auth.error;
   try {
+    requireSameOrigin(request, context.appUrl);
     const meetingId = String(new URL(request.url).pathname.split('/').pop());
     return jsonResponse({ ok: true, ...(await context.meetings.joinMeeting(meetingId, auth.user, (userId) => context.billing.hasAccess(userId))) });
   } catch (error) {

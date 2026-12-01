@@ -26,7 +26,7 @@ class FakeZoom {
   }
 }
 
-async function fixture(startIso = '2026-11-17T10:00:00.000Z') {
+async function fixture(startIso = new Date().toISOString()) {
   const db = createClient({ url: ':memory:' });
   await migrate(db);
   const now = '2026-11-17T00:00:00.000Z';
@@ -60,6 +60,6 @@ test('rejects join for unauthorized user and allows plan grant in window', async
 });
 
 test('rejects join outside meeting window', async () => {
-  const { meetings, userId, meeting } = await fixture('2026-11-17T23:00:00.000Z');
+  const { meetings, userId, meeting } = await fixture(new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString());
   await assert.rejects(meetings.joinMeeting(meeting.id, { id: userId }, async () => true), /not open/);
 });

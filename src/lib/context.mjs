@@ -8,21 +8,24 @@ import { MeetingService } from '../modules/meetings/service.mjs';
 import { ResourceService } from '../modules/resources/service.mjs';
 import { AdminService } from '../modules/admin/service.mjs';
 import Stripe from 'stripe';
-import { requiredEnv } from './env.mjs';
+import { requiredEnv, requiredUrl } from './env.mjs';
 
 let context;
 
 export function getAppContext() {
   if (!context) {
     const db = createDbClient();
-    const stripe = new Stripe(requiredEnv('STRIPE_SECRET_KEY'));
+    const appUrl = requiredUrl('APP_URL').toString().replace(/\/$/, '');
     const sessions = new SessionStore({ db, secret: requiredEnv('SESSION_SECRET') });
-    const billing = new BillingService({ db, stripe, appUrl: requiredEnv('APP_URL') });
-    const zoom = new ZoomClient({ accountId: requiredEnv('ZOOM_ACCOUNT_ID'), clientId: requiredEnv('ZOOM_CLIENT_ID'), clientSecret: requiredEnv('ZOOM_CLIENT_SECRET'), hostEmail: process.env.ZOOM_HOST_EMAIL ?? '' });
-    const meetings = new MeetingService({ db, zoom });
-    const resources = new ResourceService({ db });
-    const admin = new AdminService({ db, meetings, billing });
-    context = { db, stripe, sessions, auth: new AuthService({ db, sessions }), billing, zoom, meetings, resources, admin, limiter: new RateLimiter(), requiredEnv };
+    context = { db, sessions, auth: new AuthService({ db, sessions }), limiter: new RateLimiter(), requiredEnv, appUrl };
+    Object.defineProperties(context, {
+      stripe: { get: () => new Stripe(requiredEnv('STRIPE_SECRET_KEY')) },
+      billing: { get: () => new BillingService({ db, stripe: context.stripe, appUrl }) },
+      zoom: { get: () => new ZoomClient({ accountId: requiredEnv('ZOOM_ACCOUNT_ID'), clientId: requiredEnv('ZOOM_CLIENT_ID'), clientSecret: requiredEnv('ZOOM_CLIENT_SECRET'), hostEmail: requiredEnv('ZOOM_HOST_EMAIL') }) },
+      meetings: { get: () => new MeetingService({ db, zoom: context.zoom }) },
+      resources: { get: () => new ResourceService({ db }) },
+      admin: { get: () => new AdminService({ db, meetings: context.meetings, billing: context.billing }) }
+    });
   }
   return context;
 }
