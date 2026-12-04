@@ -27,6 +27,7 @@ Or use a local static server / Live Server extension if you want browser auto-re
 | YouTube channels | Own-channel episodes and client podcast work showcased as proof of strategy |
 | Lead capture | Quick diagnostic form with an in-page recommendation |
 | WhatsApp CTA | Dedicated section for consultancies and advisory conversations |
+| Infoguias | Biblioteca HTML con acceso tras capturar nombre y correo, páginas individuales y PDF opcionales |
 | Responsive layout | Mobile-friendly grid changes through CSS media queries |
 
 ## Before publishing
