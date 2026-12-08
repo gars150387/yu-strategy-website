@@ -5,10 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Estrategia de YouTube para emprendedores, expertos y negocios. Posicionamiento, avatar, nicho, contenido, monetización y crecimiento como sistema de negocio." />
-  <title>YT Business Studio — YouTube como negocio</title>
-  <script src="newsletter-config.js" defer></script>
+    content="Gustavo Rodriguez ofrece estrategia de contenido para emprendedores, expertos y negocios: posicionamiento, audiencia, contenido y crecimiento." />
+  <title>Gustavo Rodriguez | Content Strategy</title>
+  <meta property="og:title" content="Gustavo Rodriguez | Content Strategy" />
+  <meta property="og:description"
+    content="Estrategia de contenido para emprendedores, expertos y negocios." />
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Gustavo Rodriguez","jobTitle":"Content Strategy"}
+  </script>
+  <script src="legal-config.js" defer></script><script src="legal-links.js" defer></script><script src="newsletter-config.js" defer></script>
   <script src="newsletter.js" defer></script>
+  <script src="guide-access.js" defer></script>
   <style>
     :root {
       --bg: #07120f;
@@ -758,6 +765,31 @@
       flex-wrap: wrap
     }
 
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+      padding-top: 6px;
+      font-size: .82rem
+    }
+
+    .legal-links a {
+      color: var(--muted)
+    }
+
+    .legal-links a:hover,
+    .legal-links a:focus-visible {
+      color: var(--text)
+    }
+
+    .legal-links-note {
+      width: 100%;
+      margin: 0;
+      color: var(--muted);
+      font-size: .78rem
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -1370,7 +1402,7 @@
 
 <body>
   <nav>
-      <div class="wrap nav-inner"><a class="brand" href="#inicio">YT <span>Business</span> Studio</a>
+      <div class="wrap nav-inner"><a class="brand" href="#inicio">Gustavo <span>Rodriguez</span></a>
         <div class="links"><a href="#metodologia">Método</a><a href="#nicho">Nicho</a><a
             href="#monetizacion">Monetización</a><a href="#canales">Canales</a><a href="#guias">Guías</a><a href="#servicios">Servicios</a><a href="#whatsapp">WhatsApp</a></div>
         <a class="btn btn-primary" href="#diagnostico">Diagnosticar mi canal</a>
@@ -1750,7 +1782,7 @@
           </article>
         </div>
         <div class="reveal" style="margin-top:28px;text-align:center">
-          <a class="btn btn-secondary" href="infoguias/index.html">Ver todas las infoguías →</a>
+          <a class="btn btn-secondary" href="infoguias/index.html" data-guides-access>Ver todas las infoguías →</a>
         </div>
       </div>
     </section>
@@ -1917,7 +1949,15 @@
   </main>
   <footer>
     <div class="wrap footer-inner">
-      <div><b style="color:var(--text)">YT Business Studio</b> · nombre de trabajo</div><div>Estrategia · Posicionamiento · YouTube · Monetización</div><form class="footer-newsletter" data-newsletter-form><h3>Newsletter</h3><div class="newsletter-form"><div class="field"><label for="newsletter-name-footer">Nombre</label><input id="newsletter-name-footer" name="name" type="text" autocomplete="given-name" maxlength="100" placeholder="Tu nombre" required></div><div class="field"><label for="newsletter-email-footer">Correo electrónico</label><input id="newsletter-email-footer" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Tu correo electrónico" required></div><div class="newsletter-honeypot" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div><label class="newsletter-consent"><input name="consent" type="checkbox" value="yes" required><span>Acepto recibir el newsletter y he leído la <a href="#" data-newsletter-privacy>política de privacidad</a>.</span></label><button class="btn btn-secondary" type="submit">Suscribirme</button><p class="newsletter-message" data-newsletter-message role="status" aria-live="polite"></p></div></form>
+      <div><b style="color:var(--text)">Gustavo Rodriguez | Content Strategy</b> · nombre de trabajo</div><div>Estrategia · Posicionamiento · YouTube · Monetización</div>
+      <nav class="legal-links" aria-label="Información legal">
+        <a data-legal-section="privacy" href="mailto:info@invoxia.cc">Política de privacidad</a>
+        <a data-legal-section="cookies" href="mailto:info@invoxia.cc">Política de cookies</a>
+        <a data-legal-section="notice" href="mailto:info@invoxia.cc">Aviso legal</a>
+        <a data-legal-section="terms" href="mailto:info@invoxia.cc">Términos de uso</a>
+        <a data-legal-section="rights" href="mailto:info@invoxia.cc">Protección de datos</a>
+        <p class="legal-links-note">La documentación legal estará disponible próximamente. Para solicitar información, escribe a <a href="mailto:info@invoxia.cc">info@invoxia.cc</a>.</p>
+      </nav>
     </div>
   </footer>
 

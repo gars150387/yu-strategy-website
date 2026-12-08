@@ -1,6 +1,8 @@
 (() => {
   const ACCESS_KEY = 'yt_business_infoguias_access';
   const config = window.YTBusinessNewsletter || {};
+  const legal = window.YTBusinessLegal || {};
+  const hasPrivacyLink = () => Boolean(config.privacyUrl || legal.enabled);
 
   const hasAccess = () => localStorage.getItem(ACCESS_KEY) === 'true';
 
@@ -12,7 +14,7 @@
         <div class="access-gate__icon" aria-hidden="true">🔒</div>
         <div class="eyebrow">Recursos estratégicos</div>
         <h2 id="access-title">Accede a las infoguías</h2>
-        <p>Comparte tu nombre y correo para consultar los recursos prácticos de YT Business Studio.</p>
+        <p>Comparte tu nombre y correo para consultar los recursos prácticos de Gustavo Rodriguez | Content Strategy.</p>
         <form class="access-gate__form" data-newsletter-form>
         <label for="access-name">Nombre completo</label>
            <input id="access-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Tu nombre completo">
@@ -32,7 +34,7 @@
     const message = gate.querySelector('.access-gate__message');
 
     window.initialiseNewsletterForms(gate);
-    if (!config.enabled || !config.endpoint || !config.privacyUrl) {
+    if (!config.enabled || !config.endpoint || !hasPrivacyLink()) {
       message.textContent = 'El acceso estará disponible cuando se habilite la suscripción.';
       return;
     }
@@ -49,6 +51,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     // Keep the resources public until n8n and the privacy policy are ready;
     // a disabled integration must never collect or block visitors' data.
-    if (config.enabled && config.endpoint && config.privacyUrl && !hasAccess()) showGate();
+    if (config.enabled && config.endpoint && hasPrivacyLink() && !hasAccess()) showGate();
   });
 })();

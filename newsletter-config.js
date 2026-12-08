@@ -4,6 +4,6 @@
  */
 window.YTBusinessNewsletter = {
   endpoint: 'https://invoxia.cc/webhook/subscribe/website',
-  enabled: false,
+  enabled: true,
   privacyUrl: ''
 };

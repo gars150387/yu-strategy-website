@@ -40,12 +40,14 @@ La captación usa un formulario HTML nativo hacia el gateway de n8n; el frontend
 - Endpoint configurado: `https://invoxia.cc/webhook/subscribe/website`.
 - Método al habilitarse: `POST` con `application/x-www-form-urlencoded` y los campos `name`, `email`, `consent=yes` y `website` (honeypot).
 
-La integración se entrega **deshabilitada** (`enabled: false`) porque el webhook aún requiere publicación y validación. Para publicarla, el responsable debe:
+La integración se configura mediante los archivos públicos `newsletter-config.js` y `legal-config.js`; este proyecto estático no usa Vite ni carga archivos `.env` en el navegador.
 
-1. Confirmar que el endpoint de n8n está disponible y gestiona el double opt-in.
-2. Crear y revisar la política de privacidad real.
-3. Asignar su URL a `privacyUrl` y cambiar `enabled` a `true` en `newsletter-config.js`.
-4. Probar envíos, datos inválidos, duplicados y bajas en un entorno controlado.
+Configuración activa:
+
+- Newsletter: `enabled: true`, con el endpoint de producción n8n.
+- Legal Hub: `enabled: true`, producto `portfolio` e idioma `es`.
+
+Antes de cualquier cambio de producción, comprobar el double opt-in, datos inválidos, duplicados y bajas en un entorno controlado.
 
 El formulario sigue la respuesta HTML actual de n8n mediante una navegación normal; no usa `fetch` ni `no-cors`. Una experiencia asíncrona requiere primero un contrato JSON y CORS aprobados en n8n.
 
