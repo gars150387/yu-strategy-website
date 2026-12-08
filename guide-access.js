@@ -1,5 +1,6 @@
 (() => {
   const ACCESS_KEY = 'yt_business_infoguias_access';
+  const CONTACT_CAPTURED_KEY = 'gustavo_rodriguez_contact_captured';
 
   function openGate() {
     const gate = document.createElement('div');
@@ -31,7 +32,7 @@
 
   document.addEventListener('click', (event) => {
     const link = event.target.closest('[data-guides-access]');
-    if (!link || localStorage.getItem(ACCESS_KEY) === 'true') return;
+    if (!link || localStorage.getItem(ACCESS_KEY) === 'true' || localStorage.getItem(CONTACT_CAPTURED_KEY) === 'true') return;
     event.preventDefault();
     openGate();
   });

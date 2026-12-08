@@ -1,10 +1,13 @@
 (() => {
   const ACCESS_KEY = 'yt_business_infoguias_access';
+  const CONTACT_CAPTURED_KEY = 'gustavo_rodriguez_contact_captured';
   const config = window.YTBusinessNewsletter || {};
   const legal = window.YTBusinessLegal || {};
   const hasPrivacyLink = () => Boolean(config.privacyUrl || legal.enabled);
 
-  const hasAccess = () => localStorage.getItem(ACCESS_KEY) === 'true';
+  const hasAccess = () =>
+    localStorage.getItem(ACCESS_KEY) === 'true' ||
+    localStorage.getItem(CONTACT_CAPTURED_KEY) === 'true';
 
   function showGate() {
     const gate = document.createElement('div');

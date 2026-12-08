@@ -1,6 +1,7 @@
 (() => {
   const config = window.YTBusinessNewsletter || {};
   const legal = window.YTBusinessLegal || {};
+  const CONTACT_CAPTURED_KEY = 'gustavo_rodriguez_contact_captured';
   let formSequence = 0;
 
   function messageFor(form, text, isError = false) {
@@ -45,6 +46,13 @@
     form.action = config.endpoint;
     form.method = 'POST';
     form.enctype = 'application/x-www-form-urlencoded';
+    if (localStorage.getItem(CONTACT_CAPTURED_KEY) === 'true') {
+      form.querySelectorAll('input').forEach((field) => { field.disabled = true; });
+      submit.disabled = true;
+      messageFor(form, 'Ya recibimos tus datos. Gracias por tu interés.');
+      return;
+    }
+
     let isSubmitting = false;
 
     const updateSubmitState = () => {
@@ -75,6 +83,7 @@
       name.value = cleanName;
       email.value = cleanEmail;
       isSubmitting = true;
+      localStorage.setItem(CONTACT_CAPTURED_KEY, 'true');
       submit.disabled = true;
       submit.textContent = 'Enviando…';
     });
