@@ -28,7 +28,26 @@ Or use a local static server / Live Server extension if you want browser auto-re
 | Lead capture | Quick diagnostic form with an in-page recommendation |
 | WhatsApp CTA | Dedicated section for consultancies and advisory conversations |
 | Infoguias | Biblioteca HTML con acceso tras capturar nombre y correo, páginas individuales y PDF opcionales |
+| Newsletter | Formularios reutilizables en la página principal, footer e infoguías, preparados para n8n/MailerLite |
 | Responsive layout | Mobile-friendly grid changes through CSS media queries |
+
+## Newsletter y captación
+
+La captación usa un formulario HTML nativo hacia el gateway de n8n; el frontend nunca contiene credenciales de MailerLite, IDs de grupo ni tokens.
+
+- Configuración pública: `newsletter-config.js`.
+- Comportamiento y validaciones: `newsletter.js`.
+- Endpoint configurado: `https://invoxia.cc/webhook/subscribe/website`.
+- Método al habilitarse: `POST` con `application/x-www-form-urlencoded` y los campos `name`, `email`, `consent=yes` y `website` (honeypot).
+
+La integración se entrega **deshabilitada** (`enabled: false`) porque el webhook aún requiere publicación y validación. Para publicarla, el responsable debe:
+
+1. Confirmar que el endpoint de n8n está disponible y gestiona el double opt-in.
+2. Crear y revisar la política de privacidad real.
+3. Asignar su URL a `privacyUrl` y cambiar `enabled` a `true` en `newsletter-config.js`.
+4. Probar envíos, datos inválidos, duplicados y bajas en un entorno controlado.
+
+El formulario sigue la respuesta HTML actual de n8n mediante una navegación normal; no usa `fetch` ni `no-cors`. Una experiencia asíncrona requiere primero un contrato JSON y CORS aprobados en n8n.
 
 ## Before publishing
 

@@ -1,6 +1,6 @@
 (() => {
   const ACCESS_KEY = 'yt_business_infoguias_access';
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzW5ITxdQXjwfokN9bS67oqqHUaOKYS7p0Kq7GbBP_jJDIsTR_J86R0yivAuj09H19olA/exec';
+  const config = window.YTBusinessNewsletter || {};
 
   const hasAccess = () => localStorage.getItem(ACCESS_KEY) === 'true';
 
@@ -13,13 +13,15 @@
         <div class="eyebrow">Recursos estratégicos</div>
         <h2 id="access-title">Accede a las infoguías</h2>
         <p>Comparte tu nombre y correo para consultar los recursos prácticos de YT Business Studio.</p>
-        <form class="access-gate__form" novalidate>
-          <label for="access-name">Nombre completo</label>
-          <input id="access-name" name="firstName" type="text" autocomplete="name" required placeholder="Tu nombre completo">
-          <label for="access-email">Correo electrónico</label>
-          <input id="access-email" name="email" type="email" autocomplete="email" required placeholder="tu@email.com">
-          <button class="btn btn-primary" type="submit">Acceder a las infoguías <span aria-hidden="true">→</span></button>
-          <p class="access-gate__privacy">Usaremos tus datos para enviarte recursos estratégicos sobre YouTube y negocio.</p>
+        <form class="access-gate__form" data-newsletter-form>
+        <label for="access-name">Nombre completo</label>
+           <input id="access-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Tu nombre completo">
+        <label for="access-email">Correo electrónico</label>
+           <input id="access-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="tu@email.com">
+          <div class="access-gate__honeypot" aria-hidden="true"><label for="access-website">No completar este campo</label><input id="access-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="access-gate__consent"><input name="consent" type="checkbox" value="yes" required> Acepto recibir el newsletter por correo electrónico y he leído la <a data-newsletter-privacy href="#">política de privacidad</a>.</label>
+           <button class="btn btn-primary" type="submit">Acceder a las infoguías <span aria-hidden="true">→</span></button>
+           <p class="access-gate__privacy">Puedes cancelar tu suscripción en cualquier momento.</p>
           <p class="access-gate__message" role="status" aria-live="polite"></p>
         </form>
       </div>`;
@@ -27,52 +29,26 @@
     document.body.classList.add('access-locked');
 
     const form = gate.querySelector('form');
-    const name = gate.querySelector('#access-name');
-    const email = gate.querySelector('#access-email');
-    const button = gate.querySelector('button');
     const message = gate.querySelector('.access-gate__message');
 
-    name.focus();
+    window.initialiseNewsletterForms(gate);
+    if (!config.enabled || !config.endpoint || !config.privacyUrl) {
+      message.textContent = 'El acceso estará disponible cuando se habilite la suscripción.';
+      return;
+    }
+
+    gate.querySelector('#access-name').focus();
     form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const firstName = name.value.trim();
-      const emailAddress = email.value.trim().toLowerCase();
-
-      if (!firstName || !emailAddress || !email.checkValidity()) {
-        message.textContent = 'Ingresa tu nombre y un correo válido para continuar.';
-        message.className = 'access-gate__message is-error';
-        return;
-      }
-
-      button.disabled = true;
-      button.textContent = 'Dando acceso…';
-      message.textContent = '';
-
-      // no-cors is required by the Apps Script Web App. The original request is
-      // still delivered; its opaque response cannot be inspected in the browser.
-      fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: new URLSearchParams({
-          firstName,
-          email: emailAddress,
-          stage: 'Acceso a infoguías',
-          monetization: 'Sin especificar'
-        })
-      }).then(() => {
-        localStorage.setItem(ACCESS_KEY, 'true');
-        gate.remove();
-        document.body.classList.remove('access-locked');
-      }).catch(() => {
-        message.textContent = 'No pudimos procesar tu solicitud. Inténtalo de nuevo.';
-        message.className = 'access-gate__message is-error';
-        button.disabled = false;
-        button.innerHTML = 'Acceder a las infoguías <span aria-hidden="true">→</span>';
-      });
+      if (!form.checkValidity()) return;
+      // Native POST deliberately follows n8n's current HTML response. Do not
+      // grant local access before n8n has processed the request.
+      localStorage.removeItem(ACCESS_KEY);
     });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    if (!hasAccess()) showGate();
+    // Keep the resources public until n8n and the privacy policy are ready;
+    // a disabled integration must never collect or block visitors' data.
+    if (config.enabled && config.endpoint && config.privacyUrl && !hasAccess()) showGate();
   });
 })();
